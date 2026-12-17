@@ -1,0 +1,13 @@
+:root {
+  --night: #1f2a4d;
+  --frost: #eef2f8;
+  --marigold: #e8a317;
+  font-family: Mukta, system-ui, sans-serif;
+  font-size: 18px;
+  color: var(--night);
+  background: var(--frost);
+}
+body { margin: 0; }
+main { max-width: 36rem; margin: 0 auto; padding: 4rem 1.25rem; }
+h1 { font-family: 'Rozha One', Georgia, serif; font-size: 3rem; font-weight: 400; margin: 0 0 0.5rem; }
+.status { border-left: 4px solid var(--marigold); padding-left: 0.75rem; margin-top: 2rem; }
