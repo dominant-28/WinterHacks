@@ -8,6 +8,15 @@
   background: var(--frost);
 }
 body { margin: 0; }
-main { max-width: 36rem; margin: 0 auto; padding: 4rem 1.25rem; }
+a { color: var(--night); }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; }
+nav span { display: flex; gap: 1rem; }
+main { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem; }
 h1 { font-family: 'Rozha One', Georgia, serif; font-size: 3rem; font-weight: 400; margin: 0 0 0.5rem; }
 .status { border-left: 4px solid var(--marigold); padding-left: 0.75rem; margin-top: 2rem; }
+.error { color: #a4161a; text-align: center; }
+form { display: grid; gap: 1rem; }
+label { display: grid; gap: 0.25rem; }
+input { font: inherit; padding: 0.6rem; border: 1px solid #8a93ad; border-radius: 6px; }
+button { font: inherit; font-weight: 600; padding: 0.6rem 1.2rem; border: 0; border-radius: 6px; background: var(--marigold); color: var(--night); cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
