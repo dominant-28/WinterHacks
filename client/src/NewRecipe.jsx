@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { api } from './api.js';
 
 const MAX_SECONDS = 300;
@@ -10,7 +11,7 @@ export default function NewRecipe() {
   const [seconds, setSeconds] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState(null);
+  const navigate = useNavigate();
   const recorder = useRef(null);
 
   // Turn the microphone off if the user leaves the page
@@ -31,7 +32,6 @@ export default function NewRecipe() {
 
   function choose(blob, name) {
     setAudio(blob ? { blob, name, preview: URL.createObjectURL(blob) } : null);
-    setSaved(null);
     setError('');
   }
 
@@ -67,10 +67,10 @@ export default function NewRecipe() {
       const form = new FormData();
       form.append('language', language);
       form.append('audio', audio.blob, audio.name);
-      setSaved(await api('/audio', form));
+      const { id } = await api('/recipes', form);
+      navigate(`/recipes/${id}`);
     } catch (err) {
       setError(err.message);
-    } finally {
       setBusy(false);
     }
   }
@@ -95,16 +95,10 @@ export default function NewRecipe() {
             onChange={(e) => choose(e.target.files[0], e.target.files[0]?.name)} />
         </label>
         {audio && <audio controls src={audio.preview} />}
-        {audio && !saved && (
-          <button type="button" onClick={send} disabled={busy}>{busy ? 'Uploading…' : 'Upload audio'}</button>
+        {audio && (
+          <button type="button" onClick={send} disabled={busy}>{busy ? 'Uploading…' : 'Make recipe'}</button>
         )}
         {error && <p className="error" role="alert">{error}</p>}
-        {saved && (
-          <>
-            <p className="status" role="status">Saved ({saved.seconds} seconds). This is the stored copy:</p>
-            <audio controls src={saved.url} />
-          </>
-        )}
       </div>
     </main>
   );

@@ -3,7 +3,7 @@ import cookieParser from 'cookie-parser';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { authRouter } from './auth.js';
-import { audioRouter } from './audio.js';
+import { recipesRouter } from './recipes.js';
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -17,7 +17,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRouter);
-app.use('/api/audio', audioRouter);
+app.use('/api/recipes', recipesRouter);
 
 // Unknown API routes return JSON, not the React page
 app.use('/api', (req, res) => {

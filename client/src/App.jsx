@@ -4,6 +4,7 @@ import { api } from './api.js';
 import Home from './Home.jsx';
 import AuthPage from './AuthPage.jsx';
 import NewRecipe from './NewRecipe.jsx';
+import Recipe from './Recipe.jsx';
 
 export default function App() {
   const [user, setUser] = useState(undefined); // undefined means still checking
@@ -38,6 +39,7 @@ export default function App() {
       {error && <p className="error" role="alert">{error}</p>}
       <Routes>
         <Route path="/" element={<Home user={user} />} />
+        <Route path="/recipes/:id" element={user ? <Recipe /> : <Navigate to="/login" />} />
         <Route path="/new" element={user ? <NewRecipe /> : <Navigate to="/login" />} />
         <Route path="/login" element={user ? <Navigate to="/" /> : <AuthPage key="login" mode="login" onDone={setUser} />} />
         <Route path="/signup" element={user ? <Navigate to="/" /> : <AuthPage key="signup" mode="signup" onDone={setUser} />} />
