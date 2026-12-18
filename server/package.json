@@ -10,7 +10,15 @@
     "start": "node --env-file-if-exists=.env src/index.js"
   },
   "dependencies": {
-    "aajis-kitchen": "file:..",
-    "express": "^5.3.0"
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.1192.0",
+    "@aws-sdk/s3-request-presigner": "^3.1192.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0"
   }
 }
